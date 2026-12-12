@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a real constant $R_{\\mathbb H}$ such that\n$$\n\\|p(A)\\|\\le R_{\\mathbb H}\\sup_{z\\in W_{\\mathbb H}(A)} |p(z)|\n$$\nfor every $d\\in\\mathbb N$, every $A\\in M_d(\\mathbb H)$, every $n\\in\\mathbb N$, and every choice of $a_0,\\ldots,a_n\\in\\mathbb H$ in $p(z)=\\sum_{k=0}^{n}a_k z^k$?\n\nKrishna conjectures that $R_{\\mathbb H}=8$ works.",
+      "id": "universal-bound",
+      "lean_fragment": "∃ R : ℝ, ∀ (d : ℕ) (A : Matrix (Fin d) (Fin d) (Quaternion ℝ))\n      (n : ℕ) (a : Fin (n + 1) → Quaternion ℝ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "standard right quaternionic Hilbert space $\\mathbb H^d$, use $\\langle x,y\\rangle=\\sum_{i=1}^{d}\\overline{x_i}y_i$ and $\\|x\\|_2=(\\sum_{i=1}^{d}|x_i|^2)^{1/2}$, where $|\\cdot|$ is the quaternionic modulus.",
+      "id": "standard-right-hilbert-norm",
+      "lean_fragment": "let vectorNorm := fun x : Fin d → Quaternion ℝ =>\n      Real.sqrt (Finset.univ.sum (fun i : Fin d => ‖x i‖ ^ 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "W_{\\mathbb H}(A)=\\{\\langle x,Ax\\rangle:x\\in\\mathbb H^d,\\ \\|x\\|_2=1\\}",
+      "id": "quaternionic-numerical-range",
+      "lean_fragment": "let numericalRange : Set (Quaternion ℝ) :=\n      {z | ∃ x : Fin d → Quaternion ℝ, vectorNorm x = 1 ∧\n        z = Finset.univ.sum (fun i : Fin d => star (x i) * (A.mulVec x) i)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For matrix evaluation, place each coefficient on the left, so $p(A)=\\sum_{k=0}^{n}(a_k I_d)A^k$, with $a_k I_d$ the diagonal matrix with entry $a_k$ on every diagonal position.",
+      "id": "left-polynomial-evaluation",
+      "lean_fragment": "let p := fun z : Quaternion ℝ =>\n      Finset.univ.sum (fun k : Fin (n + 1) => a k * z ^ (k : ℕ))\n    let applyPolynomial := fun (x : Fin d → Quaternion ℝ) (i : Fin d) =>\n      Finset.univ.sum (fun k : Fin (n + 1) => a k * ((A ^ (k : ℕ)).mulVec x) i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\qquad \\|B\\|=\\sup_{\\|x\\|_2\\le 1}\\|Bx\\|_2.",
+      "id": "operator-norm-and-comparison",
+      "lean_fragment": "let operatorNorm : ℝ :=\n      sSup {r : ℝ | ∃ x : Fin d → Quaternion ℝ, vectorNorm x ≤ 1 ∧\n        r = vectorNorm (applyPolynomial x)}\n    let polynomialSupremum : ℝ :=\n      sSup (insert 0 {r : ℝ | ∃ z ∈ numericalRange, r = ‖p z‖})\n    operatorNorm ≤ R * polynomialSupremum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In dimension zero the supremum of the empty set of nonnegative values is taken to be zero.",
+      "id": "zero-dimensional-convention",
+      "lean_fragment": "let polynomialSupremum : ℝ :=\n      sSup (insert 0 {r : ℝ | ∃ z ∈ numericalRange, r = ‖p z‖})\n    operatorNorm ≤ R * polynomialSupremum",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-18b6831a70c6bf8280df7e6dfc6fa4d1ac01803a",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement formulates the universal bound on the full quaternionic numerical range. It specifies left multiplication by each coefficient in matrix evaluation and an empty-range convention for dimension zero. The manuscript records the conjectural value eight.",
+      "credit": "K. Mahesh Krishna poses the quaternionic question in Section Three, Problem Three dot Two of the first arXiv version. Michel Crouzeix and César Palencia proved the complex theorem that motivates it.",
+      "motivation": "The complex Crouzeix and Palencia theorem bounds the norm of a matrix polynomial by its scalar values on the numerical range. Krishna asks whether a single bound of this kind holds for all quaternionic matrices and polynomials with quaternionic coefficients on the left.",
+      "statement": "Does there exist a real constant $R_{\\mathbb H}$ such that\n$$\n\\|p(A)\\|\\le R_{\\mathbb H}\\sup_{z\\in W_{\\mathbb H}(A)} |p(z)|\n$$\nfor every $d\\in\\mathbb N$, every $A\\in M_d(\\mathbb H)$, every $n\\in\\mathbb N$, and every choice of $a_0,\\ldots,a_n\\in\\mathbb H$ in $p(z)=\\sum_{k=0}^{n}a_k z^k$?\n\nKrishna conjectures that $R_{\\mathbb H}=8$ works.",
+      "title": "The Quaternionic Crouzeix Problem"
+    },
+    "zh": {
+      "contribution": "Lean 目标表述完整四元数数值域上的通用界，并明确矩阵代入时各系数从左侧相乘以及零维空数值域的约定。原稿同时记录常数八可行的猜测。",
+      "credit": "K. Mahesh Krishna 在论文第一版第三节问题三点二中提出四元数问题。Michel Crouzeix 和 César Palencia 证明了作为其动机的复数域定理。",
+      "motivation": "Crouzeix 和 Palencia 的复数域定理用多项式在数值域上的标量取值控制矩阵多项式的算子范数。Krishna 问任意阶四元数矩阵和任意左系数四元数多项式是否也有这样的通用界。",
+      "statement": "是否存在实常数 $R_{\\mathbb H}$，使任意 $d\\in\\mathbb N$、任意 $A\\in M_d(\\mathbb H)$、任意 $n\\in\\mathbb N$ 以及任取 $a_0,\\ldots,a_n\\in\\mathbb H$ 所得的多项式 $p(z)=\\sum_{k=0}^{n}a_k z^k$ 都满足\n$$\n\\|p(A)\\|\\le R_{\\mathbb H}\\sup_{z\\in W_{\\mathbb H}(A)} |p(z)| \\, ?\n$$\n\nKrishna 猜测 $R_{\\mathbb H}=8$ 可行。",
+      "title": "四元数 Crouzeix 问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-004112-1AEE-QuaternionicCrouzeixUniversalPolynomialBound",
+  "review_scope": {
+    "boundary_cases": "The constant polynomial is included at degree parameter zero. Dimension zero gives operator norm and scalar supremum zero. In positive dimension the scalar supremum is unchanged by adjoining zero.",
+    "correspondence": {
+      "conclusion": "The operator norm of matrix evaluation is at most the real witness multiplied by the supremum of scalar moduli over the full numerical range.",
+      "correspondence": "The Lean binders preserve the order of the existential real constant and the universal matrix and polynomial parameters. Each finite expression implements the coordinate definition stated in the manuscript.",
+      "definitions": "The manuscript uses the standard right quaternionic column space, the inner product with conjugation in its first slot, the induced operator norm and the numerical range of unit-vector inner products.",
+      "hypotheses": "Every natural dimension, every square quaternionic matrix of that dimension and every finite sequence of quaternionic coefficients on the left are allowed.",
+      "reviewer": "site-review-ylk-FadY21hXmMXhZVF4Dxvqw26oMxifFEp8Tt4NVF8",
+      "scope": "The proposition expresses universal existence. The same original paragraph conjectures that eight works, and both translations record that stronger candidate in the reading.",
+      "source_statement": "Problem Three dot Two on page twelve asks whether one universal constant bounds the operator norm of every quaternionic matrix polynomial by the supremum of its modulus on the quaternionic numerical range."
+    },
+    "dependencies": "The target uses Mathlib real quaternions, conjugation, finite matrix operations and real suprema. Definition One dot Nine and the page-seven numerical-range definition give the original conventions. The complex theorem gives historical motivation.",
+    "domains": "Matrices have a natural number of rows and columns of the same size. Columns and coefficients are real quaternions. A natural degree parameter gives one coefficient per exponent from zero through that parameter.",
+    "nonvacuity": "The one-dimensional zero matrix and the constant polynomial one have both comparison quantities equal to one. Hence any real witness for the inequality is at least one.",
+    "preparer": "site-publication-18b6831a70c6bf8280df7e6dfc6fa4d1ac01803a",
+    "reviewer": "site-review-ylk-FadY21hXmMXhZVF4Dxvqw26oMxifFEp8Tt4NVF8",
+    "source_sha256": "2537515966edf2c5680a99cce04c57b07c8951dd9027fb7177ba7d8dc90d02df",
+    "target_digest": "1463e50a15bf0db8c184de8e49b9557c35428b0290864fcbfd7dc89f7995fde0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "K. Mahesh Krishna"
+    ],
+    "locator": "Section Three, Problem Three dot Two, page twelve.",
+    "path": "README.md",
+    "prior_credit": "Krishna poses the quaternionic problem. The complex Crouzeix–Palencia bound of M. Crouzeix and C. Palencia appears as Theorem Three dot One on page twelve.",
+    "revision": "18b6831a70c6bf8280df7e6dfc6fa4d1ac01803a",
+    "sha256": "2537515966edf2c5680a99cce04c57b07c8951dd9027fb7177ba7d8dc90d02df"
+  },
+  "source_digest": "2537515966edf2c5680a99cce04c57b07c8951dd9027fb7177ba7d8dc90d02df",
+  "sources": {
+    "README.md": {
+      "sha256": "2537515966edf2c5680a99cce04c57b07c8951dd9027fb7177ba7d8dc90d02df"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ R : ℝ, ∀ (d : ℕ) (A : Matrix (Fin d) (Fin d) (Quaternion ℝ))\n      (n : ℕ) (a : Fin (n + 1) → Quaternion ℝ),\n    let vectorNorm := fun x : Fin d → Quaternion ℝ =>\n      Real.sqrt (Finset.univ.sum (fun i : Fin d => ‖x i‖ ^ 2))\n    let p := fun z : Quaternion ℝ =>\n      Finset.univ.sum (fun k : Fin (n + 1) => a k * z ^ (k : ℕ))\n    let applyPolynomial := fun (x : Fin d → Quaternion ℝ) (i : Fin d) =>\n      Finset.univ.sum (fun k : Fin (n + 1) => a k * ((A ^ (k : ℕ)).mulVec x) i)\n    let numericalRange : Set (Quaternion ℝ) :=\n      {z | ∃ x : Fin d → Quaternion ℝ, vectorNorm x = 1 ∧\n        z = Finset.univ.sum (fun i : Fin d => star (x i) * (A.mulVec x) i)}\n    let operatorNorm : ℝ :=\n      sSup {r : ℝ | ∃ x : Fin d → Quaternion ℝ, vectorNorm x ≤ 1 ∧\n        r = vectorNorm (applyPolynomial x)}\n    let polynomialSupremum : ℝ :=\n      sSup (insert 0 {r : ℝ | ∃ z ∈ numericalRange, r = ‖p z‖})\n    operatorNorm ≤ R * polynomialSupremum\n",
+    "state": "preparing",
+    "target_digest": "1463e50a15bf0db8c184de8e49b9557c35428b0290864fcbfd7dc89f7995fde0"
+  },
+  "target_id": "proposition"
+}
