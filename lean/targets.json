@@ -24,6 +24,30 @@
           "value": "若通用界存在，就能以多项式在四元数数值域上的标量取值估计算子范数，且估计统一适用于所有矩阵阶数与多项式次数。"
         }
       },
+      "review": {
+        "boundary_cases": "The constant polynomial is included at degree parameter zero. Dimension zero gives operator norm and scalar supremum zero. In positive dimension the scalar supremum is unchanged by adjoining zero.",
+        "correspondence": {
+          "conclusion": "The operator norm of matrix evaluation is at most the real witness multiplied by the supremum of scalar moduli over the full numerical range.",
+          "correspondence": "The Lean binders preserve the order of the existential real constant and the universal matrix and polynomial parameters. Each finite expression implements the coordinate definition stated in the manuscript.",
+          "definitions": "The manuscript uses the standard right quaternionic column space, the inner product with conjugation in its first slot, the induced operator norm and the numerical range of unit-vector inner products.",
+          "hypotheses": "Every natural dimension, every square quaternionic matrix of that dimension and every finite sequence of quaternionic coefficients on the left are allowed.",
+          "reviewer": "site-review-ylk-FadY21hXmMXhZVF4Dxvqw26oMxifFEp8Tt4NVF8",
+          "scope": "The proposition expresses universal existence. The same original paragraph conjectures that eight works, and both translations record that stronger candidate in the reading.",
+          "source_statement": "Problem Three dot Two on page twelve asks whether one universal constant bounds the operator norm of every quaternionic matrix polynomial by the supremum of its modulus on the quaternionic numerical range."
+        },
+        "dependencies": "The target uses Mathlib real quaternions, conjugation, finite matrix operations and real suprema. Definition One dot Nine and the page-seven numerical-range definition give the original conventions. The complex theorem gives historical motivation.",
+        "domains": "Matrices have a natural number of rows and columns of the same size. Columns and coefficients are real quaternions. A natural degree parameter gives one coefficient per exponent from zero through that parameter.",
+        "evidence": {
+          "audit_sha256": "06a36179265ac6cc916d6aaad632242f6d878cf315179695b7b928b42433dc2b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "80accbc8da38cae5926a1020b479a5de8f0d2ee55ac97d362a63c0d6256868a9"
+        },
+        "nonvacuity": "The one-dimensional zero matrix and the constant polynomial one have both comparison quantities equal to one. Hence any real witness for the inequality is at least one.",
+        "preparer": "site-publication-18b6831a70c6bf8280df7e6dfc6fa4d1ac01803a",
+        "reviewer": "site-review-ylk-FadY21hXmMXhZVF4Dxvqw26oMxifFEp8Tt4NVF8",
+        "source_sha256": "2537515966edf2c5680a99cce04c57b07c8951dd9027fb7177ba7d8dc90d02df",
+        "target_digest": "1463e50a15bf0db8c184de8e49b9557c35428b0290864fcbfd7dc89f7995fde0"
+      },
       "source": {
         "authors": [
           "K. Mahesh Krishna"
@@ -34,7 +58,7 @@
         "revision": "18b6831a70c6bf8280df7e6dfc6fa4d1ac01803a",
         "sha256": "2537515966edf2c5680a99cce04c57b07c8951dd9027fb7177ba7d8dc90d02df"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1463e50a15bf0db8c184de8e49b9557c35428b0290864fcbfd7dc89f7995fde0"
     }
   }
