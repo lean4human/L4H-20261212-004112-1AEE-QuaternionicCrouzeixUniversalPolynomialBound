@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-004112-1AEE-QuaternionicCrouzeixUniversalPolynomialBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a real constant $R_{\\mathbb H}$ such that\n$$\n\\|p(A)\\|\\le R_{\\mathbb H}\\sup_{z\\in W_{\\mathbb H}(A)} |p(z)|\n$$\nfor every $d\\in\\mathbb N$, every $A\\in M_d(\\mathbb H)$, every $n\\in\\mathbb N$, and every choice of $a_0,\\ldots,a_n\\in\\mathbb H$ in $p(z)=\\sum_{k=0}^{n}a_k z^k$?\n\nKrishna conjectures that $R_{\\mathbb H}=8$ works.",
+          "title": "The Quaternionic Crouzeix Problem",
+          "value": "A universal bound would control the operator norms of quaternionic matrix polynomials by their scalar values on the quaternionic numerical range, uniformly over dimensions and degrees."
+        },
+        "zh": {
+          "statement": "是否存在实常数 $R_{\\mathbb H}$，使任意 $d\\in\\mathbb N$、任意 $A\\in M_d(\\mathbb H)$、任意 $n\\in\\mathbb N$ 以及任取 $a_0,\\ldots,a_n\\in\\mathbb H$ 所得的多项式 $p(z)=\\sum_{k=0}^{n}a_k z^k$ 都满足\n$$\n\\|p(A)\\|\\le R_{\\mathbb H}\\sup_{z\\in W_{\\mathbb H}(A)} |p(z)| \\, ?\n$$\n\nKrishna 猜测 $R_{\\mathbb H}=8$ 可行。",
+          "title": "四元数 Crouzeix 问题",
+          "value": "若通用界存在，就能以多项式在四元数数值域上的标量取值估计算子范数，且估计统一适用于所有矩阵阶数与多项式次数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "K. Mahesh Krishna"
+        ],
+        "locator": "Section Three, Problem Three dot Two, page twelve.",
+        "path": "README.md",
+        "prior_credit": "Krishna poses the quaternionic problem. The complex Crouzeix–Palencia bound of M. Crouzeix and C. Palencia appears as Theorem Three dot One on page twelve.",
+        "revision": "18b6831a70c6bf8280df7e6dfc6fa4d1ac01803a",
+        "sha256": "2537515966edf2c5680a99cce04c57b07c8951dd9027fb7177ba7d8dc90d02df"
+      },
+      "state": "preparing",
+      "target_digest": "1463e50a15bf0db8c184de8e49b9557c35428b0290864fcbfd7dc89f7995fde0"
+    }
+  }
 }
