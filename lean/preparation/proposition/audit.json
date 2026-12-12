@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degree parameter zero gives constant polynomials and permits the zero polynomial. The natural dimension includes zero, where the conventions recorded in the assumptions give zero on both sides.",
+      "clause": "universal-bound",
+      "conclusion": "The bound requires the norm of the matrix polynomial to be at most the chosen real constant times the supremum of the scalar moduli over the full quaternionic numerical range.",
+      "definitions": "A square quaternionic matrix acts on columns of the standard right quaternionic space. The scalar polynomial uses each coefficient to the left of the corresponding power.",
+      "dependencies": "The final comparison uses the displayed Hilbert norm, the action of the polynomial on column vectors and the scalar values over the numerical range.",
+      "hypotheses": "The source ranges over all square quaternionic matrices and all left-coefficient polynomials of finite degree, with no restriction on their coefficients or on the matrix.",
+      "nonvacuity": "In dimension one the zero matrix and constant polynomial one give norm one and scalar supremum one, so a witness for the universal bound must be at least one.",
+      "quantifiers": "There is one real constant before the universal choices of natural dimension, square matrix, natural degree parameter and every finite tuple of quaternionic coefficients.",
+      "scope_and_credit": "Krishna formulates universal existence in Problem Three dot Two and conjectures that eight suffices in the same paragraph. The target binds the universal constant existentially.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All coordinate sums are finite, and an empty coordinate sum in dimension zero yields a vector norm of zero.",
+      "clause": "standard-right-hilbert-norm",
+      "conclusion": "The same Euclidean vector norm determines the unit vectors for the numerical range and the closed unit ball and output norms for the operator norm.",
+      "definitions": "The standard inner product conjugates the coordinate of its first argument and multiplies it on the left of the second coordinate. The vector norm is the square root of the sum of squared quaternionic moduli.",
+      "dependencies": "The construction uses the real quaternion norm, a finite sum and the nonnegative square root in Mathlib.",
+      "hypotheses": "The coordinate space is finite dimensional over the real quaternions and uses the right scalar action and the standard inner product.",
+      "nonvacuity": "A standard basis column in every positive dimension has vector norm one and is available in both suprema as appropriate.",
+      "quantifiers": "The coordinate formulas apply to all vectors in the space of quaternionic columns of the chosen natural dimension.",
+      "scope_and_credit": "The standard coordinate model instantiates Krishna’s right Hilbert space convention and the norms obtained from that inner product in Definition One dot Nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There are no unit vectors in dimension zero. In positive dimension each standard basis column supplies a numerical-range value.",
+      "clause": "quaternionic-numerical-range",
+      "conclusion": "The range is the full quaternionic image of the unit sphere under this inner product, and scalar evaluation uses every element of that image.",
+      "definitions": "The unit column is the first argument of the inner product and the matrix image is the second. The coordinate implementation conjugates the first entry in each summand.",
+      "dependencies": "The definition uses the vector norm, quaternionic conjugation through star, and the usual matrix action on a column.",
+      "hypotheses": "The column is quaternionic and has norm exactly one. The matrix acts by standard left multiplication on column vectors.",
+      "nonvacuity": "A zero matrix of positive dimension has numerical range consisting of the scalar zero, which already tests constant polynomials.",
+      "quantifiers": "Range membership requires that a unit column exist for the fixed matrix, and the scalar supremum ranges over every value produced this way.",
+      "scope_and_credit": "This is the unit-vector definition on page seven immediately before Krishna’s Theorem Two dot Four, restricted to standard finite-dimensional quaternionic spaces.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero the matrix power is the identity, so a constant polynomial acts by its coefficient on the left of each coordinate, including the empty column convention.",
+      "clause": "left-polynomial-evaluation",
+      "conclusion": "The coordinate sum is the action of the sum of products of a diagonal coefficient matrix on the left with its corresponding power of the original matrix.",
+      "definitions": "Each scalar coefficient multiplies the scalar power on the left. For matrix evaluation it acts on the left of every coordinate of the image under the corresponding matrix power.",
+      "dependencies": "The expression uses quaternion multiplication, matrix powers and matrix action on columns, together with the finite coefficient sum.",
+      "hypotheses": "Every coefficient is a real quaternion. The use of diagonal coefficient matrices preserves the given side of multiplication and makes no commutativity assumption.",
+      "nonvacuity": "With one coordinate and degree parameter zero, the constant polynomial one sends every column to itself under the stated convention.",
+      "quantifiers": "For every coefficient tuple, scalar argument and input column, evaluation sums over all indices from zero through the chosen degree parameter inclusive.",
+      "scope_and_credit": "Page twelve places the coefficients on the left, as does the companion-matrix paragraph on page nine. The source writes the matrix value directly, and the manuscript explicitly supplies diagonal left substitution as the convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In positive dimension the closed unit ball gives the same induced norm as the unit sphere by homogeneity. In zero dimension the ball contains only the zero column.",
+      "clause": "operator-norm-and-comparison",
+      "conclusion": "The operator norm is bounded above by the same real constant times the supremum of scalar moduli, with the inequality oriented from the matrix norm to the scalar bound.",
+      "definitions": "The norm on the left is the induced operator norm from the Euclidean quaternionic column norm, and the supremum on the right uses the nonnegative real moduli of scalar values.",
+      "dependencies": "The comparison combines the polynomial column action, the numerical-range definition and the real suprema of the two nonnegative norm sets.",
+      "hypotheses": "Both suprema are those of continuous quantities on compact finite-dimensional domains in positive dimensions. The operator unit ball always contains zero.",
+      "nonvacuity": "In dimension one the constant polynomial one is the identity and has operator norm one. Its scalar supremum is also one.",
+      "quantifiers": "For a fixed matrix and polynomial, the operator norm ranges over all columns of norm at most one, and the scalar supremum ranges over all numerical-range values.",
+      "scope_and_credit": "Problem Three dot Two states this quaternionic inequality. The Crouzeix and Palencia theorem reproduced as Theorem Three dot One concerns the complex setting and supplies the motivation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The only column of zero length has norm zero, so it belongs to the closed unit ball and never satisfies the unit-vector condition.",
+      "clause": "zero-dimensional-convention",
+      "conclusion": "In positive dimension adjoining zero preserves the scalar supremum. In dimension zero both sides of the required inequality evaluate to zero for every real constant.",
+      "definitions": "The real supremum uses the set of scalar moduli with zero adjoined, so the empty numerical range gives the supremum of the singleton containing zero.",
+      "dependencies": "The boundary convention uses the empty finite sum, the singleton supremum and the nonnegativity of real quaternion moduli.",
+      "hypotheses": "Scalar moduli are nonnegative, and in positive dimension the numerical range is nonempty and compact. The adjoined zero is then at most its existing supremum.",
+      "nonvacuity": "The universal quantifier still includes every positive dimension, where nonempty numerical ranges and nonzero operator norms furnish genuine tests.",
+      "quantifiers": "The convention covers the zero dimension under the natural dimension quantifier, with every degree parameter and coefficient tuple still allowed.",
+      "scope_and_credit": "The manuscript makes the zero-dimensional convention explicit when realizing the natural dimension in Lean. Krishna’s paper states the natural dimension and imposes no separate condition for zero.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "80accbc8da38cae5926a1020b479a5de8f0d2ee55ac97d362a63c0d6256868a9",
+  "repository": "lean4human/L4H-20261212-004112-1AEE-QuaternionicCrouzeixUniversalPolynomialBound",
+  "reviewer_operation": "site-review-ylk-FadY21hXmMXhZVF4Dxvqw26oMxifFEp8Tt4NVF8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Krishna’s Problem Three dot Two on page twelve is the original independent question. The frozen proposition includes one real witness, every natural matrix dimension, every square quaternionic matrix, every finite tuple of left coefficients and the bound using the full quaternionic numerical range of unit-vector inner products defined on page seven. The manuscript explains diagonal left substitution for the paper’s matrix value notation and supplies the zero-dimensional supremum convention. The paper’s candidate eight is retained in both readings as its stronger conjecture. The complex theorem supplies background, and the fixed quaternionic Deutsch theorem concerns the entropy equality question on the same page.",
+  "source_digest": "2537515966edf2c5680a99cce04c57b07c8951dd9027fb7177ba7d8dc90d02df",
+  "target_id": "proposition"
+}
